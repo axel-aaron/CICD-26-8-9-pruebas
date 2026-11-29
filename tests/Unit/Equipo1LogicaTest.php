@@ -94,6 +94,31 @@ class Equipo1LogicaTest extends TestCase
     // Integrante 2 · Matrícula: __________ · Valores límite
     // =====================================================================
 
+    public function test_aplica_la_comision_minima_en_dolares(): void
+    {
+        $comision = $this->conversor->calcularComision(1, 'USD');
+
+        $this->assertSame(54, $comision);
+    }
+
+    public function test_la_comision_alcanza_el_maximo_en_el_umbral_exacto(): void
+    {
+        $comisionAnterior = $this->conversor->calcularComision(3333299, 'MXN');
+        $comisionMaxima = $this->conversor->calcularComision(3333300, 'MXN');
+
+        $this->assertSame(49999, $comisionAnterior);
+        $this->assertSame(50000, $comisionMaxima);
+    }
+
+    public function test_acepta_una_operacion_en_el_limite_maximo(): void
+    {
+        $resultado = $this->conversor->convertir(10000000, 'MXN', 'USD');
+
+        $this->assertSame('100000.00', $resultado['monto']);
+        $this->assertSame('500.00', $resultado['comision']);
+        $this->assertSame('99500.00', $resultado['monto_neto']);
+    }
+
     // =====================================================================
     // Integrante 3 · Matrícula: __________ · Entradas inválidas
     // =====================================================================
