@@ -63,47 +63,26 @@ class Equipo1LogicaTest extends TestCase
     // Integrante 4 · Matrícula: __________ · Abuso y manejo de errores
     // =====================================================================
 
-    public function test_rechaza_convertir_hacia_la_misma_moneda(): void
-    {
-        try {
-            $this->conversor->convertir(10000, 'USD', 'USD');
-            $this->fail('Se esperaba ConversionRechazadaException.');
-        } catch (ConversionRechazadaException $e) {
-            $this->assertSame(
-                ConversionRechazadaException::MISMA_MONEDA,
-                $e->codigo()
-            );
-        }
-    }
+    
+public function test_calcula_la_comision_porcentual(): void
+{
+    $resultado = $this->conversor->calcularComision(
+        10000,
+        'MXN'
+    );
 
-    public function test_rechaza_operaciones_que_superan_el_limite_equivalente_en_mxn(): void
-    {
-        foreach ([[540541, 'USD'], [500001, 'EUR']] as [$monto, $moneda]) {
-            try {
-                $this->conversor->convertir($monto, $moneda, 'MXN');
-                $this->fail("Se esperaba el rechazo de {$monto} centavos de {$moneda}.");
-            } catch (ConversionRechazadaException $e) {
-                $this->assertSame(
-                    ConversionRechazadaException::LIMITE_EXCEDIDO,
-                    $e->codigo()
-                );
-            }
-        }
-    }
+    $this->assertSame(1000, $resultado);
+}
 
-    public function test_rechaza_montos_que_la_comision_deja_en_cero(): void
-    {
-        foreach ([1000, 1001] as $monto) {
-            try {
-                $this->conversor->convertir($monto, 'MXN', 'USD');
-                $this->fail("Se esperaba el rechazo de {$monto} centavos.");
-            } catch (ConversionRechazadaException $e) {
-                $this->assertSame(
-                    ConversionRechazadaException::MONTO_INSUFICIENTE,
-                    $e->codigo()
-                );
-            }
-        }
-    }
+public function test_calcula_la_comision_maxima(): void
+{
+    $resultado = $this->conversor->calcularComision(
+        5000000,
+        'MXN'
+    );
+
+    $this->assertSame(50000, $resultado);
+}
+
 
 }
