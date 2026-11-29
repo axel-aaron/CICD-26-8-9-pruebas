@@ -51,9 +51,32 @@ class Equipo1LogicaTest extends TestCase
     // Integrante 1 (líder) · Matrícula: __________ · Uso correcto
     // =====================================================================
 
-    // =====================================================================
+       // =====================================================================
     // Integrante 2 · Matrícula: __________ · Valores límite
     // =====================================================================
+
+    public function test_aplica_la_comision_minima(): void
+    {
+        $comision = $this->conversor->calcularComision(10000, 'MXN');
+
+        $this->assertSame(1000, $comision);
+    }
+
+    public function test_aplica_la_comision_maxima(): void
+    {
+        $comision = $this->conversor->calcularComision(5000000, 'MXN');
+
+        $this->assertSame(50000, $comision);
+    }
+
+    public function test_acepta_una_operacion_en_el_limite_maximo(): void
+    {
+        $resultado = $this->conversor->convertir(10000000, 'MXN', 'USD');
+
+        $this->assertSame('100000.00', $resultado['monto']);
+        $this->assertSame('500.00', $resultado['comision']);
+        $this->assertSame('99500.00', $resultado['monto_neto']);
+    }
 
     // =====================================================================
     // Integrante 3 · Matrícula: __________ · Entradas inválidas
