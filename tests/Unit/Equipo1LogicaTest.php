@@ -55,18 +55,20 @@ class Equipo1LogicaTest extends TestCase
     // Integrante 2 · Matrícula: __________ · Valores límite
     // =====================================================================
 
-    public function test_aplica_la_comision_minima(): void
+    public function test_aplica_la_comision_minima_en_dolares(): void
     {
-        $comision = $this->conversor->calcularComision(10000, 'MXN');
+        $comision = $this->conversor->calcularComision(1, 'USD');
 
-        $this->assertSame(1000, $comision);
+        $this->assertSame(54, $comision);
     }
 
-    public function test_aplica_la_comision_maxima(): void
+    public function test_la_comision_alcanza_el_maximo_en_el_umbral_exacto(): void
     {
-        $comision = $this->conversor->calcularComision(5000000, 'MXN');
+        $comisionAnterior = $this->conversor->calcularComision(3333299, 'MXN');
+        $comisionMaxima = $this->conversor->calcularComision(3333300, 'MXN');
 
-        $this->assertSame(50000, $comision);
+        $this->assertSame(49999, $comisionAnterior);
+        $this->assertSame(50000, $comisionMaxima);
     }
 
     public function test_acepta_una_operacion_en_el_limite_maximo(): void
