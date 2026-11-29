@@ -101,7 +101,6 @@ class Equipo1ApiTest extends TestCase
     // Integrante 2 · Matrícula: __________ · Valores límite
     // =====================================================================
 
-
     public function test_acepta_el_monto_minimo_permitido(): void
     {
         $this->postJson(self::CONVERTIR, [
@@ -178,27 +177,25 @@ class Equipo1ApiTest extends TestCase
     // Integrante 4 · Matrícula: __________ · Abuso y manejo de errores
     // =====================================================================
 
-  
-public function moneda_destino_no_soportada(): void
-{
-    $this->postJson(self::CONVERTIR, [
-        'monto' => 100,
-        'origen' => 'USD',
-        'destino' => 'JPY',
-    ])
-        ->assertUnprocessable()
-        ->assertJsonValidationErrors(['destino']);
-}
+    public function moneda_destino_no_soportada(): void
+    {
+        $this->postJson(self::CONVERTIR, [
+            'monto' => 100,
+            'origen' => 'USD',
+            'destino' => 'JPY',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors(['destino']);
+    }
 
-public function conversion_que_supera_el_limite(): void
-{
-    $this->postJson(self::CONVERTIR, [
-        'monto' => 6000,
-        'origen' => 'USD',
-        'destino' => 'EUR',
-    ])
-        ->assertUnprocessable()
-        ->assertJsonPath('code', 'LIMITE_EXCEDIDO');
-}
-
+    public function conversion_que_supera_el_limite(): void
+    {
+        $this->postJson(self::CONVERTIR, [
+            'monto' => 6000,
+            'origen' => 'USD',
+            'destino' => 'EUR',
+        ])
+            ->assertUnprocessable()
+            ->assertJsonPath('code', 'LIMITE_EXCEDIDO');
+    }
 }

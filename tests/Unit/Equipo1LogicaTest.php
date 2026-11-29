@@ -127,26 +127,23 @@ class Equipo1LogicaTest extends TestCase
     // Integrante 4 · Matrícula: __________ · Abuso y manejo de errores
     // =====================================================================
 
-    
-public function calcula_la_comision_porcentual(): void
-{
-    $resultado = $this->conversor->calcularComision(
-        10000,
-        'MXN'
-    );
+    public function test_calcula_la_comision_porcentual(): void
+    {
+        $resultado = $this->conversor->calcularComision(
+            10000,
+            'MXN'
+        );
 
-    $this->assertSame(1000, $resultado);
-}
+        $this->assertSame(1000, $resultado);
+    }
 
-public function calcula_la_comision_maxima(): void
-{
-    $resultado = $this->conversor->calcularComision(
-        5000000,
-        'MXN'
-    );
+    public function test_calcula_la_comision_maxima(): void
+    {
+        $resultado = $this->conversor->calcularComision(
+            5000000,
+            'MXN'
+        );
 
-    $this->assertSame(50000, $resultado);
-}
-
-
+        $this->assertSame(50000, $resultado);
+    }
 }
