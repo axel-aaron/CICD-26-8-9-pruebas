@@ -96,7 +96,7 @@ class Equipo1ApiTest extends TestCase
             ->assertJsonMissingPath('errors')
             ->assertJsonMissingPath('code')
             ->assertJsonMissingPath('message');
-    }    
+    }
     // =====================================================================
     // Integrante 2 · Matrícula: __________ · Valores límite
     // =====================================================================
