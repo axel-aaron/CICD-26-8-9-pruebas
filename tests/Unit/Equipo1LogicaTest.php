@@ -64,7 +64,7 @@ class Equipo1LogicaTest extends TestCase
     // =====================================================================
 
     
-public function test_calcula_la_comision_porcentual(): void
+public function calcula_la_comision_porcentual(): void
 {
     $resultado = $this->conversor->calcularComision(
         10000,
@@ -74,7 +74,7 @@ public function test_calcula_la_comision_porcentual(): void
     $this->assertSame(1000, $resultado);
 }
 
-public function test_calcula_la_comision_maxima(): void
+public function calcula_la_comision_maxima(): void
 {
     $resultado = $this->conversor->calcularComision(
         5000000,

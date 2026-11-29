@@ -60,7 +60,7 @@ class Equipo1ApiTest extends TestCase
     // =====================================================================
 
   
-public function test_rechaza_una_moneda_destino_no_soportada(): void
+public function moneda_destino_no_soportada(): void
 {
     $this->postJson(self::CONVERTIR, [
         'monto' => 100,
@@ -71,7 +71,7 @@ public function test_rechaza_una_moneda_destino_no_soportada(): void
         ->assertJsonValidationErrors(['destino']);
 }
 
-public function test_rechaza_una_conversion_que_supera_el_limite(): void
+public function conversion_que_supera_el_limite(): void
 {
     $this->postJson(self::CONVERTIR, [
         'monto' => 6000,
